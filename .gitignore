@@ -1,0 +1,16 @@
+**/data/
+**/evidence/
+**/pgdata/
+*.log
+*.pass
+*.eml
+*.pem
+*.key
+.env*
+*.tmp
+__pycache__/
+*.pyc
+pending-atb*
+~$*
+.vscode/
+.idea/
