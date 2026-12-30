@@ -1,0 +1,27 @@
+{
+  "account": {"username": "case_user", "password": "ProtocolDemo123!"},
+  "otherAccount": {"username": "other_user", "password": "ProtocolDemo123!"},
+  "search": {
+    "from": "HAN",
+    "to": "SGN",
+    "departDate": "2030-01-15",
+    "pax": 1,
+    "cabin": "ECONOMY",
+    "sort": "PRICE"
+  },
+  "returnDate": "2030-01-20",
+  "passengers": [{"fullName": "Nguyễn An, Jr."}],
+  "payment": {"method": "MOCK_WALLET", "scenario": "APPROVE"},
+  "frameCases": [
+    {"name": "zero length", "hex": "00 00 00 00"},
+    {"name": "unsigned length beyond cap", "hex": "ff ff ff ff"},
+    {"name": "cut in the header", "hex": "00 00"},
+    {"name": "cut in the body", "hex": "00 00 00 05 7b 7d"},
+    {"name": "bad UTF-8", "hex": "00 00 00 02 ff fe"},
+    {"name": "invalid JSON", "text": "{"},
+    {"name": "BOM", "text": "\ufeff{}"},
+    {"name": "duplicate op", "text": "{\"v\":1,\"id\":1,\"op\":\"SEARCH\",\"op\":\"PAY\",\"data\":{}}"},
+    {"name": "trailing value", "text": "{}{}"},
+    {"name": "unusable id", "text": "{\"v\":1,\"id\":\"1\",\"op\":\"SEARCH\",\"data\":{}}"}
+  ]
+}

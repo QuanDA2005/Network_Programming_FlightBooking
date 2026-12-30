@@ -1,0 +1,37 @@
+PASS all 11 commands, malformed payload, concurrent hold, lost reply and restart/replay, alerts and C demo
+PASS close: zero length
+PASS close: unsigned length beyond cap
+PASS close: cut in the header
+PASS close: cut in the body
+PASS close: bad UTF-8
+PASS close: invalid JSON
+PASS close: BOM
+PASS close: duplicate op
+PASS close: trailing value
+PASS close: unusable id
+PASS 16 distinct ATB/1 error codes plus 10 socket-close fixtures.
+PASS 22 raw frames match byte-for-byte at both endpoints, including menu login and print preview. C rejects a wrong reply ID after logging its exact bytes.
+PASS single-seat migration, ownership, competing holds and restart
+PASS PostgreSQL lab and JDBC advisory lock, 3 seeded statuses, routes and owner rules.
+PASS paid change rejects bypass, decline, key misuse and incorrect amount, then approves and replays
+PASS INTERNAL_ERROR via simulated password service failure, no account or session created
+PASS new route, round trip, cabin, group, charge, refund, replay, reissue, capacity and Terminal
+PASS menu 1-15, separate log, local paging, Unicode ticket, wallet, pending write and owner check
+PASS out-of-order receipts, local email, simulated relay failure/retry and deduplication
+PASS full PAY / Inbox / GET_TICKET equality, per-passenger fare, issue snapshot after disruption
+PASS 11 command validation paths, round trip, fare/time order, changed holds, disruptions, 24 bookings
+PASS oversized inbox rejected without truncation or disconnect
+PASS combined frames, duplicate request ID and incomplete frame timeout
+PASS unsolicited TCP frames, two sessions, terminal idle alerts, account isolation, offline history
+PASS new account and legacy email routing, 8 SMTP/TLS deliveries
+PASS real SMTP over TLS to local test receiver: ticket and three flight alerts
+PASS ATB.cmd, two client profiles on loopback, 14 matching file frames, automatic .eml, clean shutdown
+PASS idle start, manual search and three-flight compare
+PASS client/server tables, original, PAY matching and nested fields
+PASS GUI new class, two passengers and new ticket codes
+PASS JavaFX live banner before Inbox refresh
+PASS GUI change, cancel and VOID ticket
+PASS JavaFX buttons, login, search, hold, pay, ticket, inbox refresh, bookings, change search, log
+PASS GUI 39 matching TCP frames, full inbox refresh
+ALL CHECKS PASSED
+PASS wallet, insufficient funds, one-shot lost reply, replay, exchange, schedule and arrival, refund

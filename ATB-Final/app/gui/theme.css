@@ -1,0 +1,36 @@
+.root { -fx-font-family:"Segoe UI"; -fx-font-size:14px; -fx-background-color:#f1f5fa; }
+.scroll-pane,.scroll-pane > .viewport { -fx-background-color:transparent; -fx-padding:0; }
+.nav { -fx-background-color:#112b49; -fx-padding:16 30; }
+.bar { -fx-background-color:white; -fx-padding:12 28; -fx-border-color:#dae3ef transparent transparent transparent; }
+.card { -fx-background-color:white; -fx-background-radius:14; -fx-padding:17 22; -fx-spacing:12; -fx-border-radius:14; -fx-border-color:#dce5ef; }
+.brand,.title,.big,.fare,.accent,.button { -fx-font-weight:bold; -fx-text-fill:#132e50; }
+.brand { -fx-font-size:23; -fx-text-fill:white; }
+.title { -fx-font-size:25; }
+.big { -fx-font-size:17; }
+.fare { -fx-font-size:18; -fx-text-fill:#00685d; }
+.caption { -fx-text-fill:#4d627b; }
+.accent { -fx-text-fill:#117670; }
+.button { -fx-cursor:hand; -fx-padding:9 15; -fx-background-color:#eaf1fa; -fx-background-radius:8; }
+.button:hover { -fx-background-color:#d8e7f7; }
+.nav .button { -fx-background-color:transparent; -fx-text-fill:#eef6ff; }
+.nav .button:hover { -fx-background-color:#28496c; }
+.button.primary,.nav .button.primary { -fx-background-color:#087467; -fx-text-fill:white; }
+.nav .button.primary { -fx-background-color:#59dfc1; -fx-text-fill:#112b49; }
+.button.primary:hover { -fx-background-color:#035b52; -fx-text-fill:white; }
+.button.danger { -fx-text-fill:#af3a25; -fx-background-color:#fff0ed; }
+.text-field,.combo-box,.date-picker { -fx-background-color:#f5f8fc; -fx-border-color:#cbd9e7; -fx-border-radius:7; -fx-background-radius:7; -fx-pref-height:38; }
+.text-field:focused,.combo-box:focused { -fx-border-color:#087467; }
+.date-picker .text-field { -fx-border-width:0; }
+.date-picker .arrow-button { -fx-background-color:transparent; }
+
+.table-view { -fx-background-color: white; -fx-table-cell-border-color: transparent; -fx-font-size:13px; }
+.table-view .column-header, .table-view .column-header-background { -fx-background-color:#163656; -fx-pref-height:33; }
+.table-view .column-header .label { -fx-text-fill:white; -fx-alignment:center-left; -fx-padding:0 0 0 7; }
+.table-row-cell { -fx-background-color:white; -fx-cell-size:30; }
+.table-row-cell:odd { -fx-background-color:#f0f5fa; }
+.table-row-cell:selected { -fx-background-color:#bceee5; }
+.table-cell { -fx-text-fill:#193452; -fx-alignment:center-left; -fx-padding:0 6; }
+.tab-pane .tab-header-background { -fx-background-color:#e4edf6; }
+.tab { -fx-background-color:#e4edf6; -fx-padding:6 16; }
+.tab:selected { -fx-background-color:white; }
+.tab:selected .tab-label { -fx-text-fill:#066656; -fx-font-weight:bold; }
