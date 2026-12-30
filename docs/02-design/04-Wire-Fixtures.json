@@ -1,0 +1,261 @@
+[
+  {
+    "operation": "REGISTER",
+    "direction": "C → Java",
+    "length": 90,
+    "headerHex": "0000005a",
+    "body": "{\"v\":1,\"id\":1,\"op\":\"REGISTER\",\"data\":{\"username\":\"demo_user\",\"password\":\"Demo-Only-1234\"}}"
+  },
+  {
+    "operation": "REGISTER",
+    "direction": "Java → C, success",
+    "length": 60,
+    "headerHex": "0000003c",
+    "body": "{\"v\":1,\"id\":1,\"ok\":true,\"code\":\"OK\",\"data\":{\"accountId\":21}}"
+  },
+  {
+    "operation": "REGISTER",
+    "direction": "Java → C, example error",
+    "length": 56,
+    "headerHex": "00000038",
+    "body": "{\"v\":1,\"id\":1,\"ok\":false,\"code\":\"USER_EXISTS\",\"data\":{}}"
+  },
+  {
+    "operation": "LOGIN",
+    "direction": "C → Java",
+    "length": 87,
+    "headerHex": "00000057",
+    "body": "{\"v\":1,\"id\":2,\"op\":\"LOGIN\",\"data\":{\"username\":\"demo_user\",\"password\":\"Demo-Only-1234\"}}"
+  },
+  {
+    "operation": "LOGIN",
+    "direction": "Java → C, success",
+    "length": 60,
+    "headerHex": "0000003c",
+    "body": "{\"v\":1,\"id\":2,\"ok\":true,\"code\":\"OK\",\"data\":{\"accountId\":21}}"
+  },
+  {
+    "operation": "LOGIN",
+    "direction": "Java → C, example error",
+    "length": 64,
+    "headerHex": "00000040",
+    "body": "{\"v\":1,\"id\":2,\"ok\":false,\"code\":\"INVALID_CREDENTIALS\",\"data\":{}}"
+  },
+  {
+    "operation": "LOGOUT",
+    "direction": "C → Java",
+    "length": 38,
+    "headerHex": "00000026",
+    "body": "{\"v\":1,\"id\":3,\"op\":\"LOGOUT\",\"data\":{}}"
+  },
+  {
+    "operation": "LOGOUT",
+    "direction": "Java → C, success",
+    "length": 46,
+    "headerHex": "0000002e",
+    "body": "{\"v\":1,\"id\":3,\"ok\":true,\"code\":\"OK\",\"data\":{}}"
+  },
+  {
+    "operation": "LOGOUT",
+    "direction": "Java → C, example error",
+    "length": 58,
+    "headerHex": "0000003a",
+    "body": "{\"v\":1,\"id\":3,\"ok\":false,\"code\":\"AUTH_REQUIRED\",\"data\":{}}"
+  },
+  {
+    "operation": "SEARCH",
+    "direction": "C → Java",
+    "length": 128,
+    "headerHex": "00000080",
+    "body": "{\"v\":1,\"id\":4,\"op\":\"SEARCH\",\"data\":{\"from\":\"HAN\",\"to\":\"SGN\",\"departDate\":\"2026-12-01\",\"pax\":1,\"cabin\":\"ECONOMY\",\"sort\":\"PRICE\"}}"
+  },
+  {
+    "operation": "SEARCH",
+    "direction": "Java → C, success",
+    "length": 336,
+    "headerHex": "00000150",
+    "body": "{\"v\":1,\"id\":4,\"ok\":true,\"code\":\"OK\",\"data\":{\"offers\":[{\"offerId\":\"O-17\",\"itinerary\":[{\"flightId\":101,\"airline\":\"VN\",\"flightNumber\":\"VN217\",\"from\":\"HAN\",\"to\":\"SGN\",\"departAt\":\"2026-12-01T02:00:00Z\",\"arriveAt\":\"2026-12-01T04:15:00Z\",\"flightStatus\":\"SCHEDULED\"}],\"totalVnd\":1350000,\"cabin\":\"ECONOMY\",\"availablePax\":3}],\"nextCursor\":\"P-2\"}}"
+  },
+  {
+    "operation": "SEARCH",
+    "direction": "Java → C, example error",
+    "length": 56,
+    "headerHex": "00000038",
+    "body": "{\"v\":1,\"id\":4,\"ok\":false,\"code\":\"BAD_REQUEST\",\"data\":{}}"
+  },
+  {
+    "operation": "LIST_OFFERS",
+    "direction": "C → Java",
+    "length": 57,
+    "headerHex": "00000039",
+    "body": "{\"v\":1,\"id\":5,\"op\":\"LIST_OFFERS\",\"data\":{\"cursor\":\"P-2\"}}"
+  },
+  {
+    "operation": "LIST_OFFERS",
+    "direction": "Java → C, success",
+    "length": 335,
+    "headerHex": "0000014f",
+    "body": "{\"v\":1,\"id\":5,\"ok\":true,\"code\":\"OK\",\"data\":{\"offers\":[{\"offerId\":\"O-19\",\"itinerary\":[{\"flightId\":103,\"airline\":\"VN\",\"flightNumber\":\"VN219\",\"from\":\"HAN\",\"to\":\"SGN\",\"departAt\":\"2026-12-01T05:00:00Z\",\"arriveAt\":\"2026-12-01T07:15:00Z\",\"flightStatus\":\"SCHEDULED\"}],\"totalVnd\":1350000,\"cabin\":\"ECONOMY\",\"availablePax\":3}],\"nextCursor\":null}}"
+  },
+  {
+    "operation": "LIST_OFFERS",
+    "direction": "Java → C, example error",
+    "length": 56,
+    "headerHex": "00000038",
+    "body": "{\"v\":1,\"id\":5,\"ok\":false,\"code\":\"STALE_OFFER\",\"data\":{}}"
+  },
+  {
+    "operation": "HOLD",
+    "direction": "C → Java",
+    "length": 139,
+    "headerHex": "0000008b",
+    "body": "{\"v\":1,\"id\":6,\"op\":\"HOLD\",\"data\":{\"offerId\":\"O-17\",\"passengers\":[{\"fullName\":\"Nguyễn An\"}],\"key\":\"6f3a8cef-8326-46c4-92e6-16790b4f4af1\"}}"
+  },
+  {
+    "operation": "HOLD",
+    "direction": "Java → C, success",
+    "length": 130,
+    "headerHex": "00000082",
+    "body": "{\"v\":1,\"id\":6,\"ok\":true,\"code\":\"OK\",\"data\":{\"bookingId\":42,\"totalVnd\":1350000,\"expiresAt\":\"2026-11-10T05:05:00Z\",\"status\":\"HELD\"}}"
+  },
+  {
+    "operation": "HOLD",
+    "direction": "Java → C, example error",
+    "length": 53,
+    "headerHex": "00000035",
+    "body": "{\"v\":1,\"id\":6,\"ok\":false,\"code\":\"SOLD_OUT\",\"data\":{}}"
+  },
+  {
+    "operation": "PAY",
+    "direction": "C → Java",
+    "length": 136,
+    "headerHex": "00000088",
+    "body": "{\"v\":1,\"id\":7,\"op\":\"PAY\",\"data\":{\"bookingId\":42,\"method\":\"MOCK_CARD\",\"scenario\":\"APPROVE\",\"key\":\"6f3a8cef-8326-46c4-92e6-16790b4f4af2\"}}"
+  },
+  {
+    "operation": "PAY",
+    "direction": "Java → C, success",
+    "length": 106,
+    "headerHex": "0000006a",
+    "body": "{\"v\":1,\"id\":7,\"ok\":true,\"code\":\"OK\",\"data\":{\"bookingId\":42,\"status\":\"CONFIRMED\",\"ticketCodes\":[\"T-8K2F\"]}}"
+  },
+  {
+    "operation": "PAY",
+    "direction": "C → Java, decline scenario",
+    "length": 136,
+    "headerHex": "00000088",
+    "body": "{\"v\":1,\"id\":7,\"op\":\"PAY\",\"data\":{\"bookingId\":42,\"method\":\"MOCK_CARD\",\"scenario\":\"DECLINE\",\"key\":\"6f3a8cef-8326-46c4-92e6-16790b4f4af5\"}}"
+  },
+  {
+    "operation": "PAY",
+    "direction": "Java → C, example error",
+    "length": 61,
+    "headerHex": "0000003d",
+    "body": "{\"v\":1,\"id\":7,\"ok\":false,\"code\":\"PAYMENT_DECLINED\",\"data\":{}}"
+  },
+  {
+    "operation": "LIST_BOOKINGS",
+    "direction": "C → Java",
+    "length": 56,
+    "headerHex": "00000038",
+    "body": "{\"v\":1,\"id\":8,\"op\":\"LIST_BOOKINGS\",\"data\":{\"afterId\":0}}"
+  },
+  {
+    "operation": "LIST_BOOKINGS",
+    "direction": "Java → C, success",
+    "length": 380,
+    "headerHex": "0000017c",
+    "body": "{\"v\":1,\"id\":8,\"ok\":true,\"code\":\"OK\",\"data\":{\"bookings\":[{\"bookingId\":42,\"status\":\"CONFIRMED\",\"ticketCodes\":[\"T-8K2F\"],\"expiresAt\":null,\"totalVnd\":1350000,\"cabin\":\"ECONOMY\",\"itinerary\":[{\"flightId\":101,\"airline\":\"VN\",\"flightNumber\":\"VN217\",\"from\":\"HAN\",\"to\":\"SGN\",\"departAt\":\"2026-12-01T02:00:00Z\",\"arriveAt\":\"2026-12-01T04:15:00Z\",\"flightStatus\":\"SCHEDULED\"}]}],\"nextAfterId\":42}}"
+  },
+  {
+    "operation": "LIST_BOOKINGS",
+    "direction": "Java → C, example error",
+    "length": 58,
+    "headerHex": "0000003a",
+    "body": "{\"v\":1,\"id\":8,\"ok\":false,\"code\":\"AUTH_REQUIRED\",\"data\":{}}"
+  },
+  {
+    "operation": "GET_TICKET",
+    "direction": "C → Java",
+    "length": 57,
+    "headerHex": "00000039",
+    "body": "{\"v\":1,\"id\":9,\"op\":\"GET_TICKET\",\"data\":{\"code\":\"T-8K2F\"}}"
+  },
+  {
+    "operation": "GET_TICKET",
+    "direction": "Java → C, success",
+    "length": 409,
+    "headerHex": "00000199",
+    "body": "{\"v\":1,\"id\":9,\"ok\":true,\"code\":\"OK\",\"data\":{\"code\":\"T-8K2F\",\"bookingId\":42,\"passenger\":{\"fullName\":\"Nguyễn An\"},\"itinerary\":[{\"flightId\":101,\"airline\":\"VN\",\"flightNumber\":\"VN217\",\"from\":\"HAN\",\"to\":\"SGN\",\"departAt\":\"2026-12-01T02:00:00Z\",\"arriveAt\":\"2026-12-01T04:15:00Z\",\"flightStatus\":\"SCHEDULED\"}],\"cabin\":\"ECONOMY\",\"status\":\"ACTIVE\",\"totalVnd\":1350000,\"currency\":\"VND\",\"issuedAt\":\"2026-11-10T05:02:00Z\"}}"
+  },
+  {
+    "operation": "GET_TICKET",
+    "direction": "Java → C, example error",
+    "length": 54,
+    "headerHex": "00000036",
+    "body": "{\"v\":1,\"id\":9,\"ok\":false,\"code\":\"NOT_FOUND\",\"data\":{}}"
+  },
+  {
+    "operation": "CHANGE",
+    "direction": "C → Java",
+    "length": 115,
+    "headerHex": "00000073",
+    "body": "{\"v\":1,\"id\":10,\"op\":\"CHANGE\",\"data\":{\"bookingId\":42,\"offerId\":\"O-19\",\"key\":\"6f3a8cef-8326-46c4-92e6-16790b4f4af3\"}}"
+  },
+  {
+    "operation": "CHANGE",
+    "direction": "Java → C, success",
+    "length": 295,
+    "headerHex": "00000127",
+    "body": "{\"v\":1,\"id\":10,\"ok\":true,\"code\":\"OK\",\"data\":{\"bookingId\":42,\"status\":\"CONFIRMED\",\"ticketCodes\":[\"T-8K2F\"],\"itinerary\":[{\"flightId\":103,\"airline\":\"VN\",\"flightNumber\":\"VN219\",\"from\":\"HAN\",\"to\":\"SGN\",\"departAt\":\"2026-12-01T05:00:00Z\",\"arriveAt\":\"2026-12-01T07:15:00Z\",\"flightStatus\":\"SCHEDULED\"}]}}"
+  },
+  {
+    "operation": "CHANGE",
+    "direction": "Java → C, example error",
+    "length": 54,
+    "headerHex": "00000036",
+    "body": "{\"v\":1,\"id\":10,\"ok\":false,\"code\":\"SOLD_OUT\",\"data\":{}}"
+  },
+  {
+    "operation": "CANCEL",
+    "direction": "C → Java",
+    "length": 98,
+    "headerHex": "00000062",
+    "body": "{\"v\":1,\"id\":11,\"op\":\"CANCEL\",\"data\":{\"bookingId\":42,\"key\":\"6f3a8cef-8326-46c4-92e6-16790b4f4af4\"}}"
+  },
+  {
+    "operation": "CANCEL",
+    "direction": "Java → C, success",
+    "length": 102,
+    "headerHex": "00000066",
+    "body": "{\"v\":1,\"id\":11,\"ok\":true,\"code\":\"OK\",\"data\":{\"bookingId\":42,\"status\":\"CANCELLED\",\"refundVnd\":1350000}}"
+  },
+  {
+    "operation": "CANCEL",
+    "direction": "Java → C, example error",
+    "length": 60,
+    "headerHex": "0000003c",
+    "body": "{\"v\":1,\"id\":11,\"ok\":false,\"code\":\"STATE_CONFLICT\",\"data\":{}}"
+  },
+  {
+    "operation": "GET_INBOX",
+    "direction": "C → Java",
+    "length": 53,
+    "headerHex": "00000035",
+    "body": "{\"v\":1,\"id\":12,\"op\":\"GET_INBOX\",\"data\":{\"afterId\":0}}"
+  },
+  {
+    "operation": "GET_INBOX",
+    "direction": "Java → C, success",
+    "length": 858,
+    "headerHex": "0000035a",
+    "body": "{\"v\":1,\"id\":12,\"ok\":true,\"code\":\"OK\",\"data\":{\"items\":[{\"id\":1,\"type\":\"TICKET_ISSUED\",\"createdAt\":\"2026-11-10T05:02:00Z\",\"data\":{\"bookingId\":42,\"ticketCodes\":[\"T-8K2F\"]}},{\"id\":2,\"type\":\"DELAY\",\"createdAt\":\"2026-11-10T05:03:00Z\",\"data\":{\"flightId\":101,\"flightNumber\":\"VN217\",\"oldDepartAt\":\"2026-12-01T02:00:00Z\",\"oldArriveAt\":\"2026-12-01T04:15:00Z\",\"newDepartAt\":\"2026-12-01T03:00:00Z\",\"newArriveAt\":\"2026-12-01T05:15:00Z\"}},{\"id\":3,\"type\":\"SCHEDULE_CHANGED\",\"createdAt\":\"2026-11-10T05:04:00Z\",\"data\":{\"flightId\":101,\"flightNumber\":\"VN217\",\"oldDepartAt\":\"2026-12-01T03:00:00Z\",\"oldArriveAt\":\"2026-12-01T05:15:00Z\",\"newDepartAt\":\"2026-12-01T04:00:00Z\",\"newArriveAt\":\"2026-12-01T06:15:00Z\"}},{\"id\":4,\"type\":\"FLIGHT_CANCELLED\",\"createdAt\":\"2026-11-10T05:05:00Z\",\"data\":{\"flightId\":101,\"flightNumber\":\"VN217\",\"departAt\":\"2026-12-01T04:00:00Z\"}}],\"nextAfterId\":4}}"
+  },
+  {
+    "operation": "GET_INBOX",
+    "direction": "Java → C, example error",
+    "length": 59,
+    "headerHex": "0000003b",
+    "body": "{\"v\":1,\"id\":12,\"ok\":false,\"code\":\"AUTH_REQUIRED\",\"data\":{}}"
+  }
+]
